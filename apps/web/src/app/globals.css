@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FFFFF0;
+  --color-cream: #FFF8E7;
+  --color-sepia: #704214;
+  --color-ink: #1a1a1a;
+  --color-ink-light: #333333;
+  --color-rule: #c4a882;
+  --color-rule-light: #dcc9a9;
+  --color-accent: #8B4513;
+  --color-paper: #f5f0e1;
+  --color-paper-dark: #e8dcc8;
+
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-body: "Source Serif Pro", "Times New Roman", serif;
+  --font-caption: "Old Standard TT", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-sepia);
+    color: var(--color-ivory);
+  }
+}
+
+/* Newspaper-style column rules */
+.column-rule {
+  border-right: 1px solid var(--color-rule-light);
+}
+
+.column-rule:last-child {
+  border-right: none;
+}
+
+/* Ornamental dividers */
+.ornament {
+  text-align: center;
+  margin: 1.5rem 0;
+  font-size: 1.25rem;
+  color: var(--color-rule);
+  letter-spacing: 0.5em;
+}
+
+.ornament::before,
+.ornament::after {
+  content: '';
+  display: inline-block;
+  width: 3rem;
+  height: 1px;
+  background: var(--color-rule);
+  vertical-align: middle;
+  margin: 0 0.75rem;
+}
+
+/* Headline drop cap */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-headline);
+  font-size: 4.5em;
+  line-height: 0.8;
+  padding-right: 0.1em;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+/* Page turn cursor zones */
+.turn-zone-left,
+.turn-zone-right {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.turn-zone-left:hover,
+.turn-zone-right:hover {
+  opacity: 0.8;
+}
+
+/* Canvas container for 3D newspaper */
+.newspaper-canvas {
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+}

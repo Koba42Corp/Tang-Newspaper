@@ -1,0 +1,31 @@
+{
+  "name": "tang-newspaper-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tang-newspaper-db",
+      "database_id": "placeholder"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "placeholder"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "tang-newspaper-media"
+    }
+  ],
+  "vars": {
+    "JWT_SECRET": "change-me-in-production",
+    "REQUIRED_NFT_COLLECTION": "col1placeholder",
+    "CHIA_INDEXER_URL": "https://api2.spacescan.io",
+    "CORS_ORIGIN": "http://localhost:3000"
+  }
+}

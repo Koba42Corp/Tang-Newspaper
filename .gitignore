@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.open-next/
+dist/
+.turbo/
+.wrangler/
+.env
+.env.local
+*.log
+.DS_Store
